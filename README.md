@@ -15,8 +15,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/bynocs-clone.git
-cd bynocs-clone
+git clone https://github.com/tangodelta217/bynocs-platform.git
+cd bynocs-platform
 
 # Install dependencies
 pnpm install
