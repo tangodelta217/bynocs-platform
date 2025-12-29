@@ -1,0 +1,83 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "visual-memory-result",
+    "title": "Visual Memory Result",
+    "type": "object",
+    "properties": {
+        "activityId": {
+            "const": "visual-memory"
+        },
+        "sessionId": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "completedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "settings": {
+            "$ref": "settings/visual-memory.json"
+        },
+        "duration": {
+            "type": "number"
+        },
+        "measurements": {
+            "type": "object",
+            "properties": {
+                "correct": {
+                    "type": "integer"
+                },
+                "incorrect": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "maxSequenceLength": {
+                    "type": "integer",
+                    "description": "Maximum sequence length correctly recalled"
+                },
+                "averageResponseTime": {
+                    "type": "number"
+                },
+                "accuracy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                }
+            }
+        },
+        "trials": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "sequenceLength": {
+                        "type": "integer"
+                    },
+                    "presented": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "response": {
+                        "type": "integer"
+                    },
+                    "correct": {
+                        "type": "boolean"
+                    },
+                    "responseTime": {
+                        "type": "number"
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "activityId",
+        "sessionId",
+        "completedAt",
+        "measurements"
+    ]
+}

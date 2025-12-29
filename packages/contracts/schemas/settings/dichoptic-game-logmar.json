@@ -1,0 +1,30 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "dichoptic-game-logmar-settings",
+    "title": "Dichoptic Game with logMAR Settings",
+    "description": "Settings for anti-suppression games with VA progression",
+    "allOf": [
+        {
+            "$ref": "dichoptic-game.json"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "targetSizeLogMAR": {
+                    "type": "number",
+                    "minimum": -0.3,
+                    "maximum": 1.0,
+                    "default": 0.3,
+                    "description": "Target size for dominant eye in logMAR"
+                },
+                "nearVALogMAR": {
+                    "type": "number",
+                    "minimum": -0.3,
+                    "maximum": 1.0,
+                    "default": 0.5,
+                    "description": "Near VA for suppressed eye in logMAR"
+                }
+            }
+        }
+    ]
+}

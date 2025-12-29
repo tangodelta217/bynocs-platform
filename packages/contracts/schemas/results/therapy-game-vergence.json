@@ -1,0 +1,47 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "therapy-game-vergence-result",
+    "title": "Therapy Game Vergence Result",
+    "description": "Result schema for vergence-focused games",
+    "allOf": [
+        {
+            "$ref": "therapy-game.json"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "metrics": {
+                    "type": "object",
+                    "properties": {
+                        "convergenceRange": {
+                            "type": "number",
+                            "description": "Maximum convergence achieved in diopters"
+                        },
+                        "divergenceRange": {
+                            "type": "number",
+                            "description": "Maximum divergence achieved in diopters"
+                        },
+                        "attemptsFailed": {
+                            "type": "integer",
+                            "description": "Number of failed attempts"
+                        },
+                        "depthProgression": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "timestamp": {
+                                        "type": "number"
+                                    },
+                                    "depth": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

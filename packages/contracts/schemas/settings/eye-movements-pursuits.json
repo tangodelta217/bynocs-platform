@@ -1,0 +1,30 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "eye-movements-pursuits-settings",
+    "title": "Eye Movements Pursuits Settings",
+    "allOf": [
+        {
+            "$ref": "eye-movements.json"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "numberOfCrowdingTargets": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "default": 3
+                },
+                "difficultyLevel": {
+                    "type": "string",
+                    "enum": [
+                        "1X",
+                        "1.5X",
+                        "2X"
+                    ],
+                    "default": "1X"
+                }
+            }
+        }
+    ]
+}

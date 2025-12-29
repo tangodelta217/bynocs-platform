@@ -1,0 +1,103 @@
+{
+    "name": "bynocs-clone",
+    "version": "0.0.1",
+    "private": true,
+    "description": "BYNOCS Clone - Clinical Vision Platform",
+    "license": "UNLICENSED",
+    "engines": {
+        "node": ">=18.0.0",
+        "pnpm": ">=8.0.0"
+    },
+    "packageManager": "pnpm@8.15.0",
+    "scripts": {
+        "build": "turbo run build",
+        "dev": "turbo run dev --parallel",
+        "dev:api": "pnpm --filter @bynocs/api dev",
+        "dev:portal": "pnpm --filter @bynocs/portal dev",
+        "dev:player": "pnpm --filter @bynocs/activity-player dev",
+        "lint": "turbo run lint",
+        "lint:fix": "turbo run lint:fix",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test",
+        "test:watch": "turbo run test:watch",
+        "test:cov": "turbo run test:cov",
+        "test:e2e": "turbo run test:e2e",
+        "test:e2e:smoke": "playwright test --grep @smoke",
+        "test:golden-master": "node scripts/golden-master.js",
+        "i18n:validate": "pnpm --filter @bynocs/i18n validate",
+        "i18n:extract": "pnpm --filter @bynocs/i18n extract",
+        "i18n:missing": "pnpm --filter @bynocs/i18n find-missing",
+        "i18n:pseudo": "pnpm --filter @bynocs/i18n pseudo-locale",
+        "generate:api-client": "openapi-generator-cli generate -i packages/contracts/openapi.yaml -g typescript-axios -o packages/contracts/src/api-client",
+        "db:migrate": "pnpm --filter @bynocs/api migration:run",
+        "db:migrate:generate": "pnpm --filter @bynocs/api migration:generate",
+        "db:seed": "pnpm --filter @bynocs/api seed",
+        "db:reset": "pnpm --filter @bynocs/api db:reset",
+        "docker:up": "docker-compose -f infra/docker/docker-compose.yml up -d",
+        "docker:down": "docker-compose -f infra/docker/docker-compose.yml down",
+        "docker:logs": "docker-compose -f infra/docker/docker-compose.yml logs -f",
+        "docker:build": "docker-compose -f infra/docker/docker-compose.yml build",
+        "clean": "turbo run clean && rm -rf node_modules",
+        "prepare": "husky install"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^18.4.0",
+        "@commitlint/config-conventional": "^18.4.0",
+        "@openapitools/openapi-generator-cli": "^2.7.0",
+        "@playwright/test": "^1.40.0",
+        "@types/node": "^20.10.0",
+        "husky": "^8.0.3",
+        "lint-staged": "^15.2.0",
+        "prettier": "^3.1.0",
+        "turbo": "^1.11.0",
+        "typescript": "^5.3.0"
+    },
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx}": [
+            "prettier --write",
+            "eslint --fix"
+        ],
+        "*.{json,md,yaml,yml}": [
+            "prettier --write"
+        ]
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional"
+        ],
+        "rules": {
+            "type-enum": [
+                2,
+                "always",
+                [
+                    "feat",
+                    "fix",
+                    "docs",
+                    "style",
+                    "refactor",
+                    "perf",
+                    "test",
+                    "chore",
+                    "revert",
+                    "i18n"
+                ]
+            ],
+            "scope-enum": [
+                2,
+                "always",
+                [
+                    "portal",
+                    "player",
+                    "api",
+                    "contracts",
+                    "i18n",
+                    "shared",
+                    "unity",
+                    "infra",
+                    "ci",
+                    "deps"
+                ]
+            ]
+        }
+    }
+}

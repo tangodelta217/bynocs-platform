@@ -1,0 +1,125 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "heterophoria-result",
+    "title": "Heterophoria/Tropia Result",
+    "type": "object",
+    "properties": {
+        "activityId": {
+            "const": "heterophoria"
+        },
+        "sessionId": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "completedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "settings": {
+            "$ref": "settings/heterophoria.json"
+        },
+        "duration": {
+            "type": "number",
+            "description": "Duration in seconds"
+        },
+        "measurements": {
+            "type": "object",
+            "properties": {
+                "fixatingEyeRight": {
+                    "$ref": "#/$defs/eyeMeasurement"
+                },
+                "fixatingEyeLeft": {
+                    "$ref": "#/$defs/eyeMeasurement"
+                },
+                "fixatingEyeBoth": {
+                    "$ref": "#/$defs/eyeMeasurement"
+                }
+            }
+        },
+        "classification": {
+            "type": "object",
+            "properties": {
+                "isHeterophoria": {
+                    "type": "boolean"
+                },
+                "isTropia": {
+                    "type": "boolean"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "esophoria",
+                        "exophoria",
+                        "hyperphoria",
+                        "hypophoria",
+                        "cyclophoria",
+                        "esotropia",
+                        "exotropia",
+                        "hypertropia",
+                        "hypotropia",
+                        "normal"
+                    ]
+                }
+            }
+        },
+        "referenceRange": {
+            "type": "object",
+            "properties": {
+                "horizontalNormal": {
+                    "type": "string",
+                    "default": "0-2 D"
+                },
+                "verticalNormal": {
+                    "type": "string",
+                    "default": "0-0.5 D"
+                }
+            }
+        }
+    },
+    "required": [
+        "activityId",
+        "sessionId",
+        "completedAt",
+        "measurements"
+    ],
+    "$defs": {
+        "eyeMeasurement": {
+            "type": "object",
+            "properties": {
+                "horizontal": {
+                    "type": "object",
+                    "properties": {
+                        "degrees": {
+                            "type": "number"
+                        },
+                        "diopters": {
+                            "type": "number"
+                        }
+                    }
+                },
+                "vertical": {
+                    "type": "object",
+                    "properties": {
+                        "degrees": {
+                            "type": "number"
+                        },
+                        "diopters": {
+                            "type": "number"
+                        }
+                    }
+                },
+                "cyclo": {
+                    "type": "object",
+                    "properties": {
+                        "degrees": {
+                            "type": "number"
+                        },
+                        "diopters": {
+                            "type": "number"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

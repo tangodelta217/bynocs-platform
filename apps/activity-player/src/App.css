@@ -1,0 +1,304 @@
+/**
+ * BYNOCS Clone - Activity Player Styles
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+    color: #eee;
+    min-height: 100vh;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f0f1a;
+}
+
+/* Header */
+.app-header {
+    padding: 2rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid #333;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.app-header p {
+    color: #888;
+}
+
+/* Main */
+.app-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Panels */
+.settings-panel,
+.results-panel,
+.error-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+}
+
+.settings-panel h2,
+.results-panel h2,
+.error-panel h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Setting Groups */
+.setting-group {
+    margin-bottom: 1.5rem;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.setting-group select,
+.setting-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.setting-group select:focus,
+.setting-group input:focus {
+    outline: none;
+    border-color: #00d4ff;
+}
+
+/* Buttons */
+.start-button {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 1rem;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+}
+
+.hint {
+    margin-top: 1rem;
+    text-align: center;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.hint kbd {
+    background: #333;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+/* Results */
+.result-card {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.result-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.score-label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.diagnosis-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.diagnosis-badge.normal {
+    background: rgba(78, 205, 196, 0.2);
+    color: #4ecdc4;
+    border: 1px solid #4ecdc4;
+}
+
+.diagnosis-badge.abnormal {
+    background: rgba(255, 107, 107, 0.2);
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+.result-details {
+    margin-bottom: 1rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #333;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.submitting {
+    text-align: center;
+    color: #00d4ff;
+    margin: 1rem 0;
+}
+
+/* Footer */
+.app-footer {
+    padding: 1rem;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #333;
+}
+
+/* Error */
+.error-panel {
+    text-align: center;
+}
+
+.error-panel p {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+}
+
+/* Calibration Status */
+.calibration-status {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.calibration-status .calibrated,
+.calibration-status .not-calibrated {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.calibration-status .status-icon {
+    font-size: 1.2rem;
+}
+
+.calibration-status .calibrated .status-icon {
+    color: #4ecdc4;
+}
+
+.calibration-status .not-calibrated .status-icon {
+    color: #f59e0b;
+}
+
+.calibration-status .calibrated span,
+.calibration-status .not-calibrated span {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #00d4ff;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    margin-left: auto;
+}
+
+.btn-link:hover {
+    color: #4ee4ff;
+}
+
+.btn-primary-small {
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.btn-primary-small:hover {
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+/* Activity Badge */
+.activity-badge {
+    background: rgba(124, 58, 237, 0.2);
+    color: #7c3aed;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}

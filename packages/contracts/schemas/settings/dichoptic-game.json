@@ -1,0 +1,50 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "dichoptic-game-settings",
+    "title": "Dichoptic Game Settings",
+    "description": "Common settings for anti-suppression therapy games",
+    "type": "object",
+    "properties": {
+        "suppressedEye": {
+            "type": "string",
+            "enum": [
+                "L",
+                "R"
+            ],
+            "default": "R",
+            "description": "Eye with suppression to treat"
+        },
+        "intensityLeft": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255,
+            "default": 255,
+            "description": "Color intensity for left eye (0-255)"
+        },
+        "intensityRight": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255,
+            "default": 255,
+            "description": "Color intensity for right eye (0-255)"
+        },
+        "activityTime": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 5,
+            "description": "Activity duration in minutes"
+        },
+        "offsetPosition": {
+            "type": "number",
+            "minimum": -20,
+            "maximum": 20,
+            "default": 0,
+            "description": "Offset position in diopters"
+        }
+    },
+    "required": [
+        "suppressedEye",
+        "activityTime"
+    ]
+}

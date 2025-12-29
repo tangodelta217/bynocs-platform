@@ -1,0 +1,52 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "eye-movements-settings",
+    "title": "Eye Movements Settings",
+    "description": "Settings for Saccades and Pursuits tests",
+    "type": "object",
+    "properties": {
+        "fixatingEye": {
+            "type": "string",
+            "enum": [
+                "L",
+                "R",
+                "Both"
+            ],
+            "default": "Both"
+        },
+        "targetPosition": {
+            "type": "string",
+            "enum": [
+                "Center",
+                "Random",
+                "Sequential"
+            ],
+            "default": "Random"
+        },
+        "viewingDistance": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 100,
+            "default": 50,
+            "description": "Viewing distance in cm"
+        },
+        "activityTime": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "Activity time in minutes"
+        },
+        "responseTime": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "Maximum response time in seconds"
+        }
+    },
+    "required": [
+        "fixatingEye",
+        "viewingDistance"
+    ]
+}

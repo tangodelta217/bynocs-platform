@@ -1,0 +1,153 @@
+{
+    "id": "vergence-divergence-basic",
+    "activityId": "vergence-divergence",
+    "name": "Vergence Divergence Basic Test",
+    "settings": {
+        "startPrism": 0,
+        "stepSize": 1,
+        "calibration": {
+            "pixelsPerCm": 38.4,
+            "vaNotation": "6/6",
+            "leftEyeColor": "#e74c3c",
+            "leftEyeIntensity": 200,
+            "rightEyeColor": "#00b7eb",
+            "rightEyeIntensity": 200
+        }
+    },
+    "inputs": [
+        {
+            "timestamp": 3000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 4000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 5000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 6000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 7000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 8000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 9000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 10000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 11000,
+            "type": "key",
+            "data": {
+                "key": "B",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 12000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 13000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 14000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 15000,
+            "type": "key",
+            "data": {
+                "key": "D",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 18000,
+            "type": "key",
+            "data": {
+                "key": "R",
+                "action": "press"
+            }
+        }
+    ],
+    "expectedResult": {
+        "activityId": "vergence-divergence",
+        "success": true,
+        "status": "completed",
+        "durationSeconds": 18,
+        "direction": "BaseOut",
+        "blurPoint": 8,
+        "breakPoint": 12,
+        "recoveryPoint": 8,
+        "startPrism": 0,
+        "stepSize": 1,
+        "vergenceRange": "8/12/8"
+    },
+    "tolerance": {
+        "numeric": 0.01,
+        "timing": 0.10,
+        "strictFields": [
+            "activityId",
+            "status",
+            "direction"
+        ]
+    }
+}

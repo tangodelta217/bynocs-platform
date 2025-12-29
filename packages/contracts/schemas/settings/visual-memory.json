@@ -1,0 +1,49 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "visual-memory-settings",
+    "title": "Visual Memory Settings",
+    "type": "object",
+    "properties": {
+        "testDistance": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 100,
+            "default": 50
+        },
+        "eyeSelection": {
+            "type": "string",
+            "enum": [
+                "L",
+                "R",
+                "Both"
+            ],
+            "default": "Both"
+        },
+        "difficulty": {
+            "type": "string",
+            "enum": [
+                "Easy",
+                "Medium",
+                "Hard"
+            ],
+            "default": "Medium"
+        },
+        "activityTime": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "Activity time in minutes"
+        },
+        "flashTime": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 5,
+            "default": 1,
+            "description": "Flash/display time in seconds"
+        }
+    },
+    "required": [
+        "eyeSelection"
+    ]
+}

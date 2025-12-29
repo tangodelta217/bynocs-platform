@@ -1,0 +1,135 @@
+{
+    "id": "heterophoria-basic",
+    "activityId": "heterophoria",
+    "name": "Heterophoria Basic Test - Near Distance",
+    "settings": {
+        "testDistance": "near",
+        "optotypeSize": 0.3,
+        "calibration": {
+            "pixelsPerCm": 38.4,
+            "vaNotation": "6/6",
+            "leftEyeColor": "#e74c3c",
+            "leftEyeIntensity": 200,
+            "rightEyeColor": "#00b7eb",
+            "rightEyeIntensity": 200
+        }
+    },
+    "inputs": [
+        {
+            "timestamp": 3000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 5500,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 8000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 10500,
+            "type": "key",
+            "data": {
+                "key": "Enter",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 13000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 15500,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 18000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 20500,
+            "type": "key",
+            "data": {
+                "key": "Enter",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 23000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 25500,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 28000,
+            "type": "key",
+            "data": {
+                "key": "Space",
+                "action": "press"
+            }
+        },
+        {
+            "timestamp": 30500,
+            "type": "key",
+            "data": {
+                "key": "Enter",
+                "action": "press"
+            }
+        }
+    ],
+    "expectedResult": {
+        "activityId": "heterophoria",
+        "success": true,
+        "status": "completed",
+        "durationSeconds": 31,
+        "horizontalDeviation": 0,
+        "verticalDeviation": 0,
+        "diagnosisType": "orthophoria",
+        "measurementCount": 3,
+        "testDistance": 40
+    },
+    "tolerance": {
+        "numeric": 0.01,
+        "timing": 0.10,
+        "strictFields": [
+            "activityId",
+            "status",
+            "diagnosisType"
+        ]
+    }
+}

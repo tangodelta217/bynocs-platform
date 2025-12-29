@@ -1,0 +1,95 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "eye-movements-result",
+    "title": "Eye Movements Result",
+    "type": "object",
+    "properties": {
+        "activityId": {
+            "type": "string",
+            "enum": [
+                "eye-movements-saccades",
+                "eye-movements-pursuits"
+            ]
+        },
+        "sessionId": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "completedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "settings": {
+            "type": "object"
+        },
+        "duration": {
+            "type": "number"
+        },
+        "measurements": {
+            "type": "object",
+            "properties": {
+                "overall": {
+                    "$ref": "#/$defs/performanceMetrics"
+                },
+                "perQuadrant": {
+                    "type": "object",
+                    "properties": {
+                        "topLeft": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        },
+                        "topRight": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        },
+                        "bottomLeft": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        },
+                        "bottomRight": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        }
+                    }
+                },
+                "perEye": {
+                    "type": "object",
+                    "properties": {
+                        "right": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        },
+                        "left": {
+                            "$ref": "#/$defs/performanceMetrics"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "activityId",
+        "sessionId",
+        "completedAt",
+        "measurements"
+    ],
+    "$defs": {
+        "performanceMetrics": {
+            "type": "object",
+            "properties": {
+                "correct": {
+                    "type": "integer"
+                },
+                "incorrect": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "accuracy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "averageResponseTime": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}

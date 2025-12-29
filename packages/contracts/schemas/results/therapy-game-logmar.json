@@ -1,0 +1,47 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "therapy-game-logmar-result",
+    "title": "Therapy Game with logMAR Result",
+    "description": "Result schema for games with VA progression",
+    "allOf": [
+        {
+            "$ref": "therapy-game.json"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "metrics": {
+                    "type": "object",
+                    "properties": {
+                        "distance": {
+                            "type": "number",
+                            "description": "Distance traveled in game units"
+                        },
+                        "speed": {
+                            "type": "number",
+                            "description": "Average speed"
+                        },
+                        "finalLogMAR": {
+                            "type": "number",
+                            "description": "Final logMAR achieved"
+                        },
+                        "logMARProgression": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "timestamp": {
+                                        "type": "number"
+                                    },
+                                    "logMAR": {
+                                        "type": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

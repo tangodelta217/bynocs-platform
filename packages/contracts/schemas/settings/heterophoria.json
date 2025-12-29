@@ -1,0 +1,40 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "heterophoria-settings",
+    "title": "Heterophoria/Tropia Settings",
+    "type": "object",
+    "properties": {
+        "viewingDistance": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 600,
+            "default": 400,
+            "description": "Viewing distance in cm"
+        },
+        "fixatingEye": {
+            "type": "string",
+            "enum": [
+                "L",
+                "R",
+                "Both",
+                "Alt"
+            ],
+            "default": "Both",
+            "description": "Eye used for fixation"
+        },
+        "targetSize": {
+            "type": "string",
+            "enum": [
+                "Standard",
+                "Large"
+            ],
+            "default": "Standard",
+            "description": "Size of the fixation target"
+        }
+    },
+    "required": [
+        "viewingDistance",
+        "fixatingEye",
+        "targetSize"
+    ]
+}

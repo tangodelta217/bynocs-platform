@@ -1,0 +1,121 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "fusional-vergence-result",
+    "title": "Fusional Vergence Result",
+    "type": "object",
+    "properties": {
+        "activityId": {
+            "type": "string",
+            "enum": [
+                "vergence-divergence",
+                "vergence-convergence"
+            ]
+        },
+        "sessionId": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "completedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "settings": {
+            "$ref": "settings/fusional-vergence.json"
+        },
+        "duration": {
+            "type": "number",
+            "description": "Duration in seconds"
+        },
+        "measurements": {
+            "type": "object",
+            "properties": {
+                "breakPoint": {
+                    "type": "number",
+                    "description": "Break point in diopters"
+                },
+                "recoveryPoint": {
+                    "type": "number",
+                    "description": "Recovery point in diopters"
+                },
+                "testDistance": {
+                    "type": "number"
+                },
+                "vergenceType": {
+                    "type": "string",
+                    "enum": [
+                        "divergence",
+                        "convergence"
+                    ]
+                }
+            }
+        },
+        "trials": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "trialNumber": {
+                        "type": "integer"
+                    },
+                    "diopterLevel": {
+                        "type": "number"
+                    },
+                    "response": {
+                        "type": "string",
+                        "enum": [
+                            "correct",
+                            "incorrect",
+                            "timeout"
+                        ]
+                    },
+                    "responseTime": {
+                        "type": "number"
+                    },
+                    "isBreakPoint": {
+                        "type": "boolean"
+                    },
+                    "isRecoveryPoint": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
+        "referenceRange": {
+            "type": "object",
+            "properties": {
+                "divergence": {
+                    "type": "object",
+                    "properties": {
+                        "breakNormal": {
+                            "type": "string",
+                            "default": "6-10 D"
+                        },
+                        "recoveryNormal": {
+                            "type": "string",
+                            "default": "4-8 D"
+                        }
+                    }
+                },
+                "convergence": {
+                    "type": "object",
+                    "properties": {
+                        "breakNormal": {
+                            "type": "string",
+                            "default": "15-25 D"
+                        },
+                        "recoveryNormal": {
+                            "type": "string",
+                            "default": "10-20 D"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "activityId",
+        "sessionId",
+        "completedAt",
+        "measurements"
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": [
+            "ES2022",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "allowSyntheticDefaultImports": true,
+        "paths": {
+            "@bynocs/contracts": [
+                "./packages/contracts/src"
+            ],
+            "@bynocs/contracts/*": [
+                "./packages/contracts/src/*"
+            ],
+            "@bynocs/shared": [
+                "./packages/shared/src"
+            ],
+            "@bynocs/shared/*": [
+                "./packages/shared/src/*"
+            ],
+            "@bynocs/i18n": [
+                "./packages/i18n/src"
+            ],
+            "@bynocs/i18n/*": [
+                "./packages/i18n/src/*"
+            ]
+        }
+    },
+    "exclude": [
+        "node_modules",
+        "dist",
+        "build",
+        "coverage"
+    ]
+}

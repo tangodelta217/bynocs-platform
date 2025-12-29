@@ -1,0 +1,486 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BYNOCS Activity Catalog",
+  "description": "Catalog of all diagnostic tests and therapy games with their schemas",
+  "version": "1.0.0",
+  "activities": {
+    "diagnostics": {
+      "lite": [
+        {
+          "activityId": "heterophoria",
+          "name": "Heterophoria/Tropia",
+          "displayName": "Heterophoria / Tropia",
+          "description": "Measure horizontal/vertical/cyclo deviation by fixating eye",
+          "settingsSchema": "schemas/settings/heterophoria.json",
+          "resultSchema": "schemas/results/heterophoria.json",
+          "helpContent": "help/heterophoria.md",
+          "keyBindings": {
+            "ArrowUp": "Move target up",
+            "ArrowDown": "Move target down",
+            "ArrowLeft": "Move target left",
+            "ArrowRight": "Move target right",
+            "KeyX": "Rotate on X axis",
+            "KeyY": "Rotate on Y axis",
+            "Enter": "Submit/Confirm position",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "accommodation",
+          "name": "Accommodation Functions",
+          "displayName": "Accommodation Functions",
+          "description": "Evaluate accommodative flexibility with flipper",
+          "settingsSchema": "schemas/settings/accommodation.json",
+          "resultSchema": "schemas/results/accommodation.json",
+          "helpContent": "help/accommodation.md",
+          "keyBindings": {
+            "ArrowUp": "Landolt C Up",
+            "ArrowDown": "Landolt C Down",
+            "ArrowLeft": "Landolt C Left",
+            "ArrowRight": "Landolt C Right",
+            "Enter": "Confirm alignment"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": false
+        },
+        {
+          "activityId": "vergence-divergence",
+          "name": "Fusional Vergence (Divergence)",
+          "displayName": "Fusional Vergence - Divergence",
+          "description": "Determine break/recovery point for divergence",
+          "settingsSchema": "schemas/settings/fusional-vergence.json",
+          "resultSchema": "schemas/results/fusional-vergence.json",
+          "helpContent": "help/fusional-vergence.md",
+          "keyBindings": {
+            "ArrowUp": "Select square position Up",
+            "ArrowDown": "Select square position Down",
+            "ArrowLeft": "Select square position Left",
+            "ArrowRight": "Select square position Right",
+            "Enter": "Submit response",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "vergence-convergence",
+          "name": "Fusional Vergence (Convergence)",
+          "displayName": "Fusional Vergence - Convergence",
+          "description": "Determine break/recovery point for convergence",
+          "settingsSchema": "schemas/settings/fusional-vergence.json",
+          "resultSchema": "schemas/results/fusional-vergence.json",
+          "helpContent": "help/fusional-vergence.md",
+          "keyBindings": {
+            "ArrowUp": "Select square position Up",
+            "ArrowDown": "Select square position Down",
+            "ArrowLeft": "Select square position Left",
+            "ArrowRight": "Select square position Right",
+            "Enter": "Submit response",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        }
+      ],
+      "comprehensive": [
+        {
+          "activityId": "w4dt",
+          "name": "W4DT",
+          "displayName": "Worth 4 Dot Test",
+          "description": "Evaluate suppression, diplopia and BSV at near/far",
+          "settingsSchema": "schemas/settings/w4dt.json",
+          "resultSchema": "schemas/results/w4dt.json",
+          "helpContent": "help/w4dt.md",
+          "keyBindings": {
+            "ArrowUp": "Adjust position",
+            "ArrowDown": "Adjust position",
+            "ArrowLeft": "Adjust position",
+            "ArrowRight": "Adjust position"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "visual-functions",
+          "name": "Visual Functions",
+          "displayName": "Visual Functions",
+          "description": "Measure visual acuity/contrast in logMAR",
+          "settingsSchema": "schemas/settings/visual-functions.json",
+          "resultSchema": "schemas/results/visual-functions.json",
+          "helpContent": "help/visual-functions.md",
+          "keyBindings": {
+            "Click": "Select last readable line",
+            "Enter": "Confirm selection",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": false
+        },
+        {
+          "activityId": "colour-vision",
+          "name": "Colour Vision",
+          "displayName": "Colour Vision",
+          "description": "Color deficiency screening with Ishihara-style plates",
+          "settingsSchema": "schemas/settings/colour-vision.json",
+          "resultSchema": "schemas/results/colour-vision.json",
+          "helpContent": "help/colour-vision.md",
+          "keyBindings": {
+            "Tab": "Next section",
+            "Enter": "Submit response",
+            "KeyD": "Show detailed results"
+          },
+          "inputType": "text",
+          "requiresCalibration": true,
+          "requiresAnaglyph": false
+        },
+        {
+          "activityId": "stereopsis-distance",
+          "name": "Stereopsis (Distance)",
+          "displayName": "Distance Stereopsis",
+          "description": "Measure stereo acuity at distance",
+          "settingsSchema": "schemas/settings/stereopsis.json",
+          "resultSchema": "schemas/results/stereopsis.json",
+          "helpContent": "help/stereopsis.md",
+          "keyBindings": {
+            "ArrowUp": "Select square position",
+            "ArrowDown": "Select square position",
+            "ArrowLeft": "Select square position",
+            "ArrowRight": "Select square position",
+            "Enter": "Submit response",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "stereopsis-near",
+          "name": "Stereopsis (Near)",
+          "displayName": "Near Stereopsis",
+          "description": "Measure stereo acuity at 40cm",
+          "settingsSchema": "schemas/settings/stereopsis.json",
+          "resultSchema": "schemas/results/stereopsis.json",
+          "helpContent": "help/stereopsis.md",
+          "keyBindings": {
+            "ArrowUp": "Select square position",
+            "ArrowDown": "Select square position",
+            "ArrowLeft": "Select square position",
+            "ArrowRight": "Select square position",
+            "Enter": "Submit response",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "eye-movements-saccades",
+          "name": "Eye Movements (Saccades)",
+          "displayName": "Eye Movements - Saccades",
+          "description": "Evaluate saccadic speed and precision",
+          "settingsSchema": "schemas/settings/eye-movements.json",
+          "resultSchema": "schemas/results/eye-movements.json",
+          "helpContent": "help/eye-movements.md",
+          "keyBindings": {
+            "ArrowUp": "Indicate Up arrow",
+            "ArrowDown": "Indicate Down arrow",
+            "ArrowLeft": "Indicate Left arrow",
+            "ArrowRight": "Indicate Right arrow",
+            "KeyD": "Show detailed results"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "eye-movements-pursuits",
+          "name": "Eye Movements (Pursuits)",
+          "displayName": "Eye Movements - Pursuits",
+          "description": "Evaluate smooth pursuit with crowding targets",
+          "settingsSchema": "schemas/settings/eye-movements-pursuits.json",
+          "resultSchema": "schemas/results/eye-movements.json",
+          "helpContent": "help/eye-movements.md",
+          "keyBindings": {
+            "ArrowUp": "Indicate direction",
+            "ArrowDown": "Indicate direction",
+            "ArrowLeft": "Indicate direction",
+            "ArrowRight": "Indicate direction",
+            "Click": "Select remembered number",
+            "Stop": "End activity"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "visual-memory",
+          "name": "Visual Memory",
+          "displayName": "Visual Memory",
+          "description": "Evaluate visual/perceptual memory",
+          "settingsSchema": "schemas/settings/visual-memory.json",
+          "resultSchema": "schemas/results/visual-memory.json",
+          "helpContent": "help/visual-memory.md",
+          "keyBindings": {
+            "Click": "Select remembered number",
+            "Stop": "End activity"
+          },
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "aniseikonia",
+          "name": "Aniseikonia (Beta)",
+          "displayName": "Aniseikonia",
+          "description": "Measure apparent size difference between eyes",
+          "settingsSchema": "schemas/settings/aniseikonia.json",
+          "resultSchema": "schemas/results/aniseikonia.json",
+          "helpContent": "help/aniseikonia.md",
+          "keyBindings": {
+            "ArrowUp": "Increase size",
+            "ArrowDown": "Decrease size",
+            "ArrowLeft": "Adjust horizontal",
+            "ArrowRight": "Adjust horizontal",
+            "Enter": "Calculate/Confirm",
+            "KeyD": "Show detailed results"
+          },
+          "beta": true,
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        },
+        {
+          "activityId": "eom-function",
+          "name": "EOM Function (Beta)",
+          "displayName": "Extra-Ocular Muscle Function",
+          "description": "Chart EOM function (Hess-type)",
+          "settingsSchema": "schemas/settings/eom-function.json",
+          "resultSchema": "schemas/results/eom-function.json",
+          "helpContent": "help/eom-function.md",
+          "keyBindings": {
+            "ArrowUp": "Align up",
+            "ArrowDown": "Align down",
+            "ArrowLeft": "Align left",
+            "ArrowRight": "Align right",
+            "KeyD": "Show detailed results"
+          },
+          "beta": true,
+          "requiresCalibration": true,
+          "requiresAnaglyph": true
+        }
+      ]
+    },
+    "therapy": [
+      {
+        "activityId": "super-ball",
+        "name": "SuperBall",
+        "displayName": "Super Ball",
+        "description": "Dichoptic anti-suppression therapy with ball catching",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game.json",
+        "resultSchema": "schemas/results/therapy-game.json",
+        "helpContent": "help/super-ball.md",
+        "keyBindings": {
+          "Space": "Start game",
+          "ArrowLeft": "Move bowl left",
+          "ArrowRight": "Move bowl right",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-car",
+        "name": "SuperCar",
+        "displayName": "Super Car",
+        "description": "Anti-suppression + VA training in gamified context",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game-logmar.json",
+        "resultSchema": "schemas/results/therapy-game-logmar.json",
+        "helpContent": "help/super-car.md",
+        "keyBindings": {
+          "ArrowLeft": "Change lane left",
+          "ArrowRight": "Change lane right",
+          "Space": "Pause/Resume",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-man",
+        "name": "SuperMan",
+        "displayName": "Super Man",
+        "description": "Anti-suppression with obstacles collection",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game-logmar.json",
+        "resultSchema": "schemas/results/therapy-game-logmar.json",
+        "helpContent": "help/super-man.md",
+        "keyBindings": {
+          "ArrowLeft": "Move left",
+          "ArrowRight": "Move right",
+          "Space": "Pause/Resume",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-squad",
+        "name": "SuperSquad",
+        "displayName": "Super Squad",
+        "description": "3D depth control with vergence and anti-suppression",
+        "category": "vergence",
+        "settingsSchema": "schemas/settings/dichoptic-game.json",
+        "resultSchema": "schemas/results/therapy-game-vergence.json",
+        "helpContent": "help/super-squad.md",
+        "keyBindings": {
+          "ArrowUp": "Adjust depth forward",
+          "ArrowDown": "Adjust depth backward",
+          "ArrowLeft": "Move/Rotate left",
+          "ArrowRight": "Move/Rotate right",
+          "Enter": "Shoot",
+          "KeyS": "Shoot (alternate)",
+          "Space": "Pause/Resume",
+          "KeyD": "Show detailed results"
+        },
+        "hasMissionSelection": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-coin-catch",
+        "name": "Super Coin Catch",
+        "displayName": "Super Coin Catch",
+        "description": "Anti-suppression via coin catching task",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game.json",
+        "resultSchema": "schemas/results/therapy-game.json",
+        "helpContent": "help/super-coin-catch.md",
+        "keyBindings": {
+          "Space": "Start game",
+          "ArrowLeft": "Move catcher left",
+          "ArrowRight": "Move catcher right",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-dragon",
+        "name": "SuperDragon(s)",
+        "displayName": "Super Dragon",
+        "description": "Anti-suppression with dragon obstacles",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game-logmar.json",
+        "resultSchema": "schemas/results/therapy-game-logmar.json",
+        "helpContent": "help/super-dragon.md",
+        "keyBindings": {
+          "ArrowLeft": "Move left",
+          "ArrowRight": "Move right",
+          "Space": "Pause/Resume",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "super-jetski",
+        "name": "SuperJetSki",
+        "displayName": "Super JetSki",
+        "description": "Anti-suppression with jetski fuel collection",
+        "category": "anti-suppression",
+        "settingsSchema": "schemas/settings/dichoptic-game-logmar.json",
+        "resultSchema": "schemas/results/therapy-game-logmar.json",
+        "helpContent": "help/super-jetski.md",
+        "keyBindings": {
+          "ArrowLeft": "Move left",
+          "ArrowRight": "Move right",
+          "Space": "Pause/Resume",
+          "KeyD": "Show detailed results"
+        },
+        "hasNarrative": true,
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "find-and-arrange",
+        "name": "Find and Arrange",
+        "displayName": "Find and Arrange Objects",
+        "description": "Improve vergences and visual perception",
+        "category": "vergence",
+        "settingsSchema": "schemas/settings/find-and-arrange.json",
+        "resultSchema": "schemas/results/therapy-game-vergence.json",
+        "helpContent": "help/find-and-arrange.md",
+        "keyBindings": {
+          "Click": "Select option (Level 1)",
+          "Enter": "Confirm depth match (Level 2)",
+          "Space": "Pause/Resume"
+        },
+        "requiresAnaglyph": true
+      },
+      {
+        "activityId": "catch-the-patch",
+        "name": "Catch the Patch",
+        "displayName": "Catch the Patch",
+        "description": "Improve neural efficiency/CSF",
+        "category": "contrast-sensitivity",
+        "settingsSchema": "schemas/settings/catch-the-patch.json",
+        "resultSchema": "schemas/results/therapy-game.json",
+        "helpContent": "help/catch-the-patch.md",
+        "keyBindings": {
+          "Space": "Start game",
+          "ArrowLeft": "Move catcher left",
+          "ArrowRight": "Move catcher right",
+          "KeyD": "Show detailed results"
+        },
+        "requiresAnaglyph": false
+      },
+      {
+        "activityId": "super-bee",
+        "name": "SuperBee / Super3D",
+        "displayName": "Super Bee",
+        "description": "Depth control for binocularity",
+        "category": "vergence",
+        "settingsSchema": "schemas/settings/dichoptic-game.json",
+        "resultSchema": "schemas/results/therapy-game-vergence.json",
+        "helpContent": "help/super-bee.md",
+        "keyBindings": {
+          "ArrowUp": "Increase depth",
+          "ArrowDown": "Decrease depth",
+          "Space": "Pause/Resume"
+        },
+        "requiresAnaglyph": true
+      }
+    ]
+  },
+  "packages": {
+    "lite": {
+      "name": "BYNOCS Lite",
+      "licenseCost": 1,
+      "activities": ["heterophoria", "accommodation", "vergence-divergence", "vergence-convergence"]
+    },
+    "comprehensive": {
+      "name": "BYNOCS Comprehensive",
+      "licenseCost": 2,
+      "activities": [
+        "heterophoria", "accommodation", "vergence-divergence", "vergence-convergence",
+        "w4dt", "visual-functions", "colour-vision", "stereopsis-distance", "stereopsis-near",
+        "eye-movements-saccades", "eye-movements-pursuits", "visual-memory", "aniseikonia", "eom-function"
+      ]
+    }
+  },
+  "conventions": {
+    "units": {
+      "distance": "cm",
+      "time": "sec",
+      "dioptre": "D",
+      "logMAR": "logMAR",
+      "arcsec": "arcsec",
+      "degrees": "deg",
+      "percentage": "%",
+      "intensity": "0-255"
+    },
+    "eye": {
+      "left": "L",
+      "right": "R",
+      "both": "Both",
+      "alternate": "Alt"
+    },
+    "timestamp": "ISO 8601"
+  }
+}

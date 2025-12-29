@@ -1,0 +1,239 @@
+{
+    "version": "1.0.0",
+    "title": "Asthenopia Symptom Questionnaire",
+    "description": "Screening questionnaire for visual fatigue symptoms",
+    "questions": [
+        {
+            "id": "q1",
+            "text": "Do you experience headaches while reading or using screens?",
+            "type": "frequency",
+            "category": "headache",
+            "weight": 1.5,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely (once a month)"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes (weekly)"
+                },
+                {
+                    "value": 3,
+                    "label": "Often (several times a week)"
+                },
+                {
+                    "value": 4,
+                    "label": "Always (daily)"
+                }
+            ]
+        },
+        {
+            "id": "q2",
+            "text": "Do you feel eye strain or discomfort after prolonged visual tasks?",
+            "type": "frequency",
+            "category": "eye_strain",
+            "weight": 1.5,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q3",
+            "text": "Do you experience blurred vision while reading?",
+            "type": "frequency",
+            "category": "blurred_vision",
+            "weight": 1.2,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q4",
+            "text": "Do you see double images when focusing on objects?",
+            "type": "frequency",
+            "category": "double_vision",
+            "weight": 2.0,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q5",
+            "text": "Do your eyes feel dry or irritated?",
+            "type": "frequency",
+            "category": "dryness",
+            "weight": 1.0,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q6",
+            "text": "Do you feel general fatigue after visual tasks?",
+            "type": "frequency",
+            "category": "fatigue",
+            "weight": 1.0,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q7",
+            "text": "Do you have difficulty focusing when switching between near and far objects?",
+            "type": "frequency",
+            "category": "eye_strain",
+            "weight": 1.3,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        },
+        {
+            "id": "q8",
+            "text": "Do you need to take breaks frequently during reading?",
+            "type": "frequency",
+            "category": "fatigue",
+            "weight": 1.0,
+            "options": [
+                {
+                    "value": 0,
+                    "label": "Never"
+                },
+                {
+                    "value": 1,
+                    "label": "Rarely"
+                },
+                {
+                    "value": 2,
+                    "label": "Sometimes"
+                },
+                {
+                    "value": 3,
+                    "label": "Often"
+                },
+                {
+                    "value": 4,
+                    "label": "Always"
+                }
+            ]
+        }
+    ]
+}

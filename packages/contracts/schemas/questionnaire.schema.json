@@ -1,0 +1,84 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Asthenopia Questionnaire",
+    "description": "Standard questionnaire for assessing visual fatigue and asthenopia symptoms",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string",
+            "const": "1.0.0"
+        },
+        "questions": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/Question"
+            }
+        }
+    },
+    "definitions": {
+        "Question": {
+            "type": "object",
+            "required": [
+                "id",
+                "text",
+                "type",
+                "options",
+                "category"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Unique question identifier"
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Question text to display"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "likert",
+                        "yes_no",
+                        "frequency"
+                    ],
+                    "description": "Type of question"
+                },
+                "category": {
+                    "type": "string",
+                    "enum": [
+                        "headache",
+                        "eye_strain",
+                        "blurred_vision",
+                        "double_vision",
+                        "dryness",
+                        "fatigue"
+                    ],
+                    "description": "Symptom category"
+                },
+                "weight": {
+                    "type": "number",
+                    "default": 1,
+                    "description": "Weight for scoring calculation"
+                },
+                "options": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "value",
+                            "label"
+                        ],
+                        "properties": {
+                            "value": {
+                                "type": "number"
+                            },
+                            "label": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

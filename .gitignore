@@ -1,0 +1,72 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Unity builds (keep .meta files in version control)
+games/**/Builds/
+games/**/Library/
+games/**/Temp/
+games/**/Logs/
+games/**/obj/
+*.csproj
+*.sln
+
+# Test outputs
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Turbo
+.turbo/
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Secrets
+*.pem
+*.key
+secrets/
+
+# Docker volumes (local)
+.docker-data/
+
+# Temporary
+tmp/
+temp/

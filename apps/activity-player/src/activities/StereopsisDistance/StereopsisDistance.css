@@ -1,0 +1,457 @@
+/**
+ * BYNOCS - Stereopsis Distance Test Styles
+ * Clinical dark theme matching BYNOCS design
+ */
+
+.stereopsis-distance {
+    min-height: 100vh;
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Wizard Steps */
+.wizard-step {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.wizard-step h1 {
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.wizard-step h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.wizard-step p {
+    color: #aaaaaa;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* Requirements and Instructions */
+.requirements,
+.instructions {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.requirements h3,
+.instructions h3 {
+    color: #4ecdc4;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.requirements ul {
+    list-style: none;
+    padding: 0;
+}
+
+.requirements li {
+    padding: 8px 0;
+    color: #aaaaaa;
+}
+
+.requirements li::before {
+    content: "✓";
+    color: #4ecdc4;
+    margin-right: 10px;
+}
+
+/* Status indicators */
+.status-ok,
+.status-warning {
+    padding: 30px;
+    border-radius: 12px;
+    margin: 30px 0;
+}
+
+.status-ok {
+    background: rgba(78, 205, 196, 0.1);
+    border: 1px solid #4ecdc4;
+}
+
+.status-warning {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid #ff6b6b;
+}
+
+.status-ok .icon,
+.status-warning .icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.status-ok .icon {
+    color: #4ecdc4;
+}
+
+.status-warning .icon {
+    color: #ff6b6b;
+}
+
+.status-ok .detail,
+.status-warning .detail {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* Distance Setup */
+.distance-input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.distance-input input {
+    width: 120px;
+    padding: 12px;
+    font-size: 18px;
+    text-align: center;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.confirm-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.confirm-box label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.confirm-box input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+/* Key Guide */
+.key-guide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.key-guide .horizontal {
+    display: flex;
+    gap: 40px;
+}
+
+.key {
+    width: 50px;
+    height: 50px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #333;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 14px 40px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 10px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #444;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-cancel,
+.btn-back {
+    background: transparent;
+    border: none;
+    color: #888;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-cancel:hover,
+.btn-back:hover {
+    color: #aaa;
+}
+
+/* Test Screen */
+.test-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.stimulus-canvas {
+    border: 1px solid #333;
+}
+
+.test-info {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.practice-badge {
+    background: #4ecdc4;
+    color: #000;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.trial-counter {
+    color: #666;
+    font-size: 14px;
+}
+
+.prompt {
+    color: #4ecdc4;
+    font-size: 18px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.feedback {
+    font-size: 48px;
+}
+
+/* Response Buttons (touch/accessibility) */
+.response-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.response-buttons .horizontal {
+    display: flex;
+    gap: 60px;
+}
+
+.btn-arrow {
+    width: 60px;
+    height: 60px;
+    background: #222;
+    border: 2px solid #444;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-arrow:hover {
+    background: #333;
+    border-color: #4ecdc4;
+}
+
+.btn-arrow:active {
+    background: #4ecdc4;
+    color: #000;
+}
+
+/* Results */
+.results {
+    max-width: 500px;
+}
+
+.result-card {
+    background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(124, 58, 237, 0.2));
+    border-radius: 16px;
+    padding: 40px;
+    margin: 30px 0;
+}
+
+.result-card .threshold {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+}
+
+.result-card .threshold .value {
+    font-size: 72px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #4ecdc4, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.result-card .threshold .unit {
+    font-size: 24px;
+    color: #888;
+}
+
+.result-card .ci {
+    color: #666;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.quality-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.quality-score .label {
+    color: #888;
+}
+
+.quality-score .score {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.quality-score .score.good {
+    color: #4ecdc4;
+}
+
+.quality-score .score.moderate {
+    color: #f59e0b;
+}
+
+.quality-score .score.poor {
+    color: #ff6b6b;
+}
+
+.quality-flags {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.quality-flags h4 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.quality-flags ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.quality-flags li {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat .label {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.stat .value {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.export-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.export-buttons button {
+    background: #222;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.export-buttons button:hover {
+    background: #333;
+    color: #fff;
+}

@@ -1,0 +1,1645 @@
+openapi: 3.0.3
+info:
+  title: BYNOCS Clone API
+  description: Clinical Vision Platform REST API
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@bynocs.local
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: https://api.staging.bynocs.local
+    description: Staging server
+  - url: https://api.bynocs.local
+    description: Production server
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+    description: Authentication and session management
+  - name: Users
+    description: User management
+  - name: Patients
+    description: Patient management
+  - name: Clinical
+    description: Clinical findings
+  - name: Diagnostics
+    description: Diagnostic runs and tests
+  - name: Therapy
+    description: Therapy sessions
+  - name: Licenses
+    description: License management
+  - name: Calibration
+    description: Calibration profiles
+  - name: Reports
+    description: Report generation
+  - name: Config
+    description: Tenant configuration
+
+paths:
+  # ============================================================
+  # Auth
+  # ============================================================
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login with email and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Refresh access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshTokenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout and invalidate refresh token
+      responses:
+        '204':
+          description: Successfully logged out
+
+  /auth/change-password:
+    post:
+      tags: [Auth]
+      summary: Change current user's password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+      responses:
+        '204':
+          description: Password changed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  # ============================================================
+  # Users
+  # ============================================================
+  /users/me:
+    get:
+      tags: [Users]
+      summary: Get current user profile
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+
+    patch:
+      tags: [Users]
+      summary: Update current user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+
+  /users/me/preferences:
+    get:
+      tags: [Users]
+      summary: Get user preferences (locale, etc.)
+      responses:
+        '200':
+          description: User preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesResponse'
+
+    put:
+      tags: [Users]
+      summary: Update user preferences
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesRequest'
+      responses:
+        '200':
+          description: Updated preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesResponse'
+
+  # ============================================================
+  # Patients
+  # ============================================================
+  /patients:
+    get:
+      tags: [Patients]
+      summary: List patients
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SortByParam'
+        - $ref: '#/components/parameters/SortOrderParam'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/PatientStatus'
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by name or email
+        - name: consultantId
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Paginated patient list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPatientResponse'
+
+    post:
+      tags: [Patients]
+      summary: Create a new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePatientRequest'
+      responses:
+        '201':
+          description: Created patient
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientResponse'
+
+  /patients/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Patients]
+      summary: Get patient by ID
+      responses:
+        '200':
+          description: Patient details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      tags: [Patients]
+      summary: Update patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePatientRequest'
+      responses:
+        '200':
+          description: Updated patient
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientResponse'
+
+  # ============================================================
+  # Clinical Findings
+  # ============================================================
+  /patients/{id}/clinical-findings:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Clinical]
+      summary: Get patient's clinical findings
+      responses:
+        '200':
+          description: Clinical findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicalFindingsResponse'
+
+    put:
+      tags: [Clinical]
+      summary: Update clinical findings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateClinicalFindingsRequest'
+      responses:
+        '200':
+          description: Updated clinical findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicalFindingsResponse'
+
+  /patients/{id}/clinical-findings/verify:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    post:
+      tags: [Clinical]
+      summary: Check or verify clinical findings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyClinicalFindingsRequest'
+      responses:
+        '200':
+          description: Verified clinical findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicalFindingsResponse'
+
+  # ============================================================
+  # Diagnostics
+  # ============================================================
+  /diagnostics/packages:
+    get:
+      tags: [Diagnostics]
+      summary: Get available diagnostic packages
+      responses:
+        '200':
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiagnosticPackage'
+
+  /diagnostics/runs:
+    post:
+      tags: [Diagnostics]
+      summary: Start a new diagnostic run
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartDiagnosticRequest'
+      responses:
+        '201':
+          description: Created diagnostic run
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiagnosticRunResponse'
+        '402':
+          description: Insufficient licenses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /diagnostics/runs/{runId}:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Diagnostics]
+      summary: Get diagnostic run details
+      responses:
+        '200':
+          description: Diagnostic run
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiagnosticRunResponse'
+
+  /diagnostics/runs/{runId}/tests/{activityId}/result:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: activityId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [Diagnostics]
+      summary: Submit test result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitTestResultRequest'
+      responses:
+        '200':
+          description: Result saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiagnosticTestResultResponse'
+
+  /diagnostics/runs/{runId}/questionnaire:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Diagnostics]
+      summary: Submit questionnaire responses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitQuestionnaireRequest'
+      responses:
+        '200':
+          description: Questionnaire saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionnaireResponse'
+
+  /diagnostics/runs/{runId}/complete:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Diagnostics]
+      summary: Complete diagnostic run
+      responses:
+        '200':
+          description: Run completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiagnosticRunResponse'
+
+  # ============================================================
+  # Therapy
+  # ============================================================
+  /therapy/activities:
+    get:
+      tags: [Therapy]
+      summary: Get available therapy activities
+      responses:
+        '200':
+          description: List of activities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ActivityInfo'
+
+  /therapy/sessions:
+    post:
+      tags: [Therapy]
+      summary: Start a therapy session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartTherapyRequest'
+      responses:
+        '201':
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TherapySessionResponse'
+
+  /therapy/sessions/{sessionId}:
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Therapy]
+      summary: Get therapy session details
+      responses:
+        '200':
+          description: Session details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TherapySessionResponse'
+
+  /therapy/sessions/{sessionId}/result:
+    parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags: [Therapy]
+      summary: Submit therapy game result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitTherapyResultRequest'
+      responses:
+        '200':
+          description: Result saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TherapySessionResponse'
+
+  # ============================================================
+  # Licenses
+  # ============================================================
+  /licenses/balance:
+    get:
+      tags: [Licenses]
+      summary: Get organization license balance
+      responses:
+        '200':
+          description: License balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenseBalanceResponse'
+
+  /licenses/transactions:
+    get:
+      tags: [Licenses]
+      summary: Get license transaction history
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLicenseTransactionResponse'
+
+    post:
+      tags: [Licenses]
+      summary: Add licenses (admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddLicensesRequest'
+      responses:
+        '201':
+          description: Licenses added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LicenseBalanceResponse'
+
+  # ============================================================
+  # Calibration
+  # ============================================================
+  /calibration/profiles:
+    get:
+      tags: [Calibration]
+      summary: Get calibration profiles
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Profile list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CalibrationProfileResponse'
+
+    post:
+      tags: [Calibration]
+      summary: Save calibration profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveCalibrationProfileRequest'
+      responses:
+        '201':
+          description: Profile saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalibrationProfileResponse'
+
+  /calibration/profiles/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    put:
+      tags: [Calibration]
+      summary: Update calibration profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveCalibrationProfileRequest'
+      responses:
+        '200':
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalibrationProfileResponse'
+
+    delete:
+      tags: [Calibration]
+      summary: Delete calibration profile
+      responses:
+        '204':
+          description: Profile deleted
+
+  # ============================================================
+  # Reports
+  # ============================================================
+  /patients/{id}/reports/diagnostic:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Reports]
+      summary: Get diagnostic report
+      parameters:
+        - name: runId
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Specific run ID (optional, defaults to latest)
+      responses:
+        '200':
+          description: Diagnostic report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiagnosticReportResponse'
+
+  /patients/{id}/reports/diagnostic/export:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    post:
+      tags: [Reports]
+      summary: Export diagnostic report as PDF
+      parameters:
+        - name: runId
+          in: query
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportReportRequest'
+      responses:
+        '200':
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /patients/{id}/reports/therapeutic:
+    parameters:
+      - $ref: '#/components/parameters/IdParam'
+    get:
+      tags: [Reports]
+      summary: Get therapeutic progress report
+      responses:
+        '200':
+          description: Therapeutic report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TherapeuticReportResponse'
+
+  # ============================================================
+  # Activity Session
+  # ============================================================
+  /activity-sessions:
+    post:
+      tags: [Diagnostics, Therapy]
+      summary: Create activity session token for Activity Player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateActivitySessionRequest'
+      responses:
+        '201':
+          description: Session token created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivitySessionResponse'
+
+  # ============================================================
+  # Config
+  # ============================================================
+  /config/tenant:
+    get:
+      tags: [Config]
+      summary: Get tenant configuration
+      responses:
+        '200':
+          description: Tenant config
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantConfigResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    PageParam:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+
+    LimitParam:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+    SortByParam:
+      name: sortBy
+      in: query
+      schema:
+        type: string
+
+    SortOrderParam:
+      name: sortOrder
+      in: query
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: asc
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+
+  schemas:
+    # Common
+    ApiError:
+      type: object
+      required: [statusCode, errorCode, message, timestamp]
+      properties:
+        statusCode:
+          type: integer
+        errorCode:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+        timestamp:
+          type: string
+          format: date-time
+
+    Locale:
+      type: string
+      enum: [en-US, es-ES, fr-FR, it-IT, de-DE, pt-PT, pt-BR]
+
+    PatientStatus:
+      type: string
+      enum: [active, inactive]
+
+    Gender:
+      type: string
+      enum: [male, female, other]
+
+    CorrectionType:
+      type: string
+      enum: [glasses, contact, unaided]
+
+    DiagnosticPackageId:
+      type: string
+      enum: [lite, comprehensive]
+
+    DiagnosticRunStatus:
+      type: string
+      enum: [pending, in_progress, completed, cancelled]
+
+    # Auth
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+
+    LoginResponse:
+      type: object
+      required: [accessToken, refreshToken, expiresIn, user]
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+        user:
+          $ref: '#/components/schemas/UserResponse'
+
+    RefreshTokenRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+
+    RefreshTokenResponse:
+      type: object
+      required: [accessToken, expiresIn]
+      properties:
+        accessToken:
+          type: string
+        expiresIn:
+          type: integer
+
+    ChangePasswordRequest:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword:
+          type: string
+        newPassword:
+          type: string
+          minLength: 8
+
+    # Users
+    UserResponse:
+      type: object
+      required: [id, orgId, email, firstName, lastName, role, isActive, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        orgId:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+          enum: [admin, consultant, therapist, patient]
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+        isActive:
+          type: boolean
+        lastLoginAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+        isActive:
+          type: boolean
+
+    UserPreferencesRequest:
+      type: object
+      properties:
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+
+    UserPreferencesResponse:
+      type: object
+      properties:
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+
+    # Patients
+    PatientResponse:
+      type: object
+      required: [id, orgId, firstName, lastName, dateOfBirth, gender, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        orgId:
+          type: string
+          format: uuid
+        primaryConsultantId:
+          type: string
+          format: uuid
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          $ref: '#/components/schemas/Gender'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        status:
+          $ref: '#/components/schemas/PatientStatus'
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        lastDiagnosticAt:
+          type: string
+          format: date-time
+        lastTherapyAt:
+          type: string
+          format: date-time
+
+    CreatePatientRequest:
+      type: object
+      required: [firstName, lastName, dateOfBirth, gender]
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          $ref: '#/components/schemas/Gender'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        primaryConsultantId:
+          type: string
+          format: uuid
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+
+    UpdatePatientRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          $ref: '#/components/schemas/Gender'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        primaryConsultantId:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/PatientStatus'
+        preferredLocale:
+          $ref: '#/components/schemas/Locale'
+
+    PaginatedPatientResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/PatientResponse'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    Address:
+      type: object
+      properties:
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        postalCode:
+          type: string
+        country:
+          type: string
+
+    PaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+
+    # Clinical
+    ClinicalFindingsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        ipd:
+          type: number
+        correctionType:
+          $ref: '#/components/schemas/CorrectionType'
+        refractionDistance:
+          $ref: '#/components/schemas/Refraction'
+        refractionNear:
+          $ref: '#/components/schemas/Refraction'
+        visualAcuityDistance:
+          $ref: '#/components/schemas/VisualAcuity'
+        visualAcuityNear:
+          $ref: '#/components/schemas/VisualAcuity'
+        diagnosisRight:
+          type: string
+        diagnosisLeft:
+          type: string
+        checkedAt:
+          type: string
+          format: date-time
+        verifiedAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    UpdateClinicalFindingsRequest:
+      type: object
+      properties:
+        ipd:
+          type: number
+        correctionType:
+          $ref: '#/components/schemas/CorrectionType'
+        refractionDistance:
+          $ref: '#/components/schemas/Refraction'
+        refractionNear:
+          $ref: '#/components/schemas/Refraction'
+        visualAcuityDistance:
+          $ref: '#/components/schemas/VisualAcuity'
+        visualAcuityNear:
+          $ref: '#/components/schemas/VisualAcuity'
+        diagnosisRight:
+          type: string
+        diagnosisLeft:
+          type: string
+
+    VerifyClinicalFindingsRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [check, verify]
+
+    Refraction:
+      type: object
+      properties:
+        right:
+          $ref: '#/components/schemas/EyeRefraction'
+        left:
+          $ref: '#/components/schemas/EyeRefraction'
+
+    EyeRefraction:
+      type: object
+      properties:
+        sph:
+          type: number
+        cyl:
+          type: number
+        axis:
+          type: number
+        add:
+          type: number
+
+    VisualAcuity:
+      type: object
+      properties:
+        right:
+          $ref: '#/components/schemas/EyeVisualAcuity'
+        left:
+          $ref: '#/components/schemas/EyeVisualAcuity'
+
+    EyeVisualAcuity:
+      type: object
+      properties:
+        notation:
+          type: string
+        logMAR:
+          type: number
+
+    # Diagnostics
+    DiagnosticPackage:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/DiagnosticPackageId'
+        name:
+          type: string
+        licenseCost:
+          type: integer
+        activityIds:
+          type: array
+          items:
+            type: string
+
+    StartDiagnosticRequest:
+      type: object
+      required: [patientId, packageId]
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        packageId:
+          $ref: '#/components/schemas/DiagnosticPackageId'
+
+    DiagnosticRunResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        startedBy:
+          $ref: '#/components/schemas/UserResponse'
+        packageId:
+          $ref: '#/components/schemas/DiagnosticPackageId'
+        status:
+          $ref: '#/components/schemas/DiagnosticRunStatus'
+        localeUsed:
+          $ref: '#/components/schemas/Locale'
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        testResults:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiagnosticTestResultResponse'
+        questionnaire:
+          $ref: '#/components/schemas/QuestionnaireResponse'
+
+    DiagnosticTestResultResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        activityId:
+          type: string
+        activityName:
+          type: string
+        status:
+          type: string
+          enum: [pending, completed, skipped]
+        settings:
+          type: object
+        result:
+          type: object
+        durationSeconds:
+          type: integer
+        completedAt:
+          type: string
+          format: date-time
+
+    SubmitTestResultRequest:
+      type: object
+      required: [settings, result, durationSeconds]
+      properties:
+        settings:
+          type: object
+        result:
+          type: object
+        durationSeconds:
+          type: integer
+
+    QuestionnaireResponse:
+      type: object
+      properties:
+        responses:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: string
+              value:
+                type: integer
+        asthenopiaScore:
+          type: integer
+        completedAt:
+          type: string
+          format: date-time
+
+    SubmitQuestionnaireRequest:
+      type: object
+      required: [responses]
+      properties:
+        responses:
+          type: array
+          items:
+            type: object
+            required: [questionId, value]
+            properties:
+              questionId:
+                type: string
+              value:
+                type: integer
+                minimum: 0
+                maximum: 4
+
+    # Therapy
+    ActivityInfo:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [diagnostic, therapy]
+        category:
+          type: string
+
+    StartTherapyRequest:
+      type: object
+      required: [patientId, activityId]
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        activityId:
+          type: string
+
+    TherapySessionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        startedBy:
+          $ref: '#/components/schemas/UserResponse'
+        activityId:
+          type: string
+        activityName:
+          type: string
+        status:
+          type: string
+          enum: [pending, in_progress, completed, cancelled]
+        localeUsed:
+          $ref: '#/components/schemas/Locale'
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        result:
+          $ref: '#/components/schemas/TherapyGameResultResponse'
+
+    TherapyGameResultResponse:
+      type: object
+      properties:
+        score:
+          type: integer
+        level:
+          type: integer
+        finalLogMAR:
+          type: number
+        durationSeconds:
+          type: integer
+        metrics:
+          type: object
+
+    SubmitTherapyResultRequest:
+      type: object
+      required: [settings, result, durationSeconds]
+      properties:
+        settings:
+          type: object
+        result:
+          type: object
+        score:
+          type: integer
+        level:
+          type: integer
+        finalLogMAR:
+          type: number
+        durationSeconds:
+          type: integer
+
+    # Licenses
+    LicenseBalanceResponse:
+      type: object
+      properties:
+        balance:
+          type: integer
+        reserved:
+          type: integer
+        available:
+          type: integer
+
+    LicenseTransactionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [credit, debit, reserve, release, refund]
+        amount:
+          type: integer
+        reason:
+          type: string
+        correlationId:
+          type: string
+          format: uuid
+        actor:
+          $ref: '#/components/schemas/UserResponse'
+        createdAt:
+          type: string
+          format: date-time
+
+    PaginatedLicenseTransactionResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/LicenseTransactionResponse'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+
+    AddLicensesRequest:
+      type: object
+      required: [amount, reason]
+      properties:
+        amount:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+
+    # Calibration
+    CalibrationProfileResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        pixelsPerCm:
+          type: number
+        vaNotation:
+          type: string
+          enum: ['6/6', '20/20']
+        colorCalibration:
+          $ref: '#/components/schemas/ColorCalibration'
+        isDefault:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    SaveCalibrationProfileRequest:
+      type: object
+      required: [name, pixelsPerCm, vaNotation, colorCalibration]
+      properties:
+        name:
+          type: string
+        pixelsPerCm:
+          type: number
+        vaNotation:
+          type: string
+          enum: ['6/6', '20/20']
+        colorCalibration:
+          $ref: '#/components/schemas/ColorCalibration'
+        isDefault:
+          type: boolean
+
+    ColorCalibration:
+      type: object
+      properties:
+        leftEye:
+          type: object
+          properties:
+            color:
+              type: string
+            intensity:
+              type: integer
+              minimum: 0
+              maximum: 255
+        rightEye:
+          type: object
+          properties:
+            color:
+              type: string
+            intensity:
+              type: integer
+              minimum: 0
+              maximum: 255
+
+    # Reports
+    DiagnosticReportResponse:
+      type: object
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        patient:
+          $ref: '#/components/schemas/PatientResponse'
+        runId:
+          type: string
+          format: uuid
+        run:
+          $ref: '#/components/schemas/DiagnosticRunResponse'
+        generatedAt:
+          type: string
+          format: date-time
+        clinicalFindings:
+          $ref: '#/components/schemas/ClinicalFindingsResponse'
+        questionnaireScore:
+          type: integer
+
+    TherapeuticReportResponse:
+      type: object
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        patient:
+          $ref: '#/components/schemas/PatientResponse'
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/TherapySessionResponse'
+        totalPlayTimeMinutes:
+          type: integer
+        averageScore:
+          type: number
+        logMARProgression:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+              logMAR:
+                type: number
+
+    ExportReportRequest:
+      type: object
+      properties:
+        format:
+          type: string
+          enum: [pdf]
+          default: pdf
+        locale:
+          $ref: '#/components/schemas/Locale'
+
+    # Activity Session
+    CreateActivitySessionRequest:
+      type: object
+      required: [patientId, activityId]
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        activityId:
+          type: string
+        runId:
+          type: string
+          format: uuid
+        sessionId:
+          type: string
+          format: uuid
+
+    ActivitySessionResponse:
+      type: object
+      properties:
+        sessionToken:
+          type: string
+        activityUrl:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+
+    # Config
+    TenantConfigResponse:
+      type: object
+      properties:
+        orgId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        defaultLocale:
+          $ref: '#/components/schemas/Locale'
+        enabledLocales:
+          type: array
+          items:
+            $ref: '#/components/schemas/Locale'
+        features:
+          type: object
+          properties:
+            diagnosticsAniseikonia:
+              type: boolean
+            diagnosticsEom:
+              type: boolean
+            reportsPdfExport:
+              type: boolean
+            i18nLanguageSwitcher:
+              type: boolean

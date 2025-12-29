@@ -1,0 +1,106 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "accommodation-result",
+    "title": "Accommodation Functions Result",
+    "type": "object",
+    "properties": {
+        "activityId": {
+            "const": "accommodation"
+        },
+        "sessionId": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "completedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "settings": {
+            "$ref": "settings/accommodation.json"
+        },
+        "duration": {
+            "type": "number",
+            "description": "Duration in seconds"
+        },
+        "measurements": {
+            "type": "object",
+            "properties": {
+                "flipperLevel": {
+                    "type": "string"
+                },
+                "averageResponseTime": {
+                    "type": "number",
+                    "description": "Average response time in seconds"
+                },
+                "averageCyclesPerMinute": {
+                    "type": "number",
+                    "description": "Average cycles completed per minute"
+                },
+                "viewingDistance": {
+                    "type": "number"
+                },
+                "correctiveCyclesPerMinute": {
+                    "type": "number",
+                    "description": "Corrective cycles per minute"
+                },
+                "totalTargets": {
+                    "type": "integer"
+                },
+                "correctResponses": {
+                    "type": "integer"
+                },
+                "incorrectResponses": {
+                    "type": "integer"
+                },
+                "accuracy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Accuracy percentage"
+                }
+            }
+        },
+        "perEye": {
+            "type": "object",
+            "properties": {
+                "right": {
+                    "$ref": "#/$defs/eyeResult"
+                },
+                "left": {
+                    "$ref": "#/$defs/eyeResult"
+                }
+            }
+        },
+        "referenceRange": {
+            "type": "object",
+            "properties": {
+                "normalCyclesPerMinute": {
+                    "type": "string",
+                    "default": "8-12 cpm"
+                }
+            }
+        }
+    },
+    "required": [
+        "activityId",
+        "sessionId",
+        "completedAt",
+        "measurements"
+    ],
+    "$defs": {
+        "eyeResult": {
+            "type": "object",
+            "properties": {
+                "cyclesPerMinute": {
+                    "type": "number"
+                },
+                "averageResponseTime": {
+                    "type": "number"
+                },
+                "accuracy": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}
