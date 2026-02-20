@@ -29,7 +29,7 @@ export interface ActivitySessionTokenPayload {
     org: UUID;       // Organization ID
     pat: UUID;       // Patient ID
     run?: UUID;      // Diagnostic Run ID
-    ses?: UUID;      // Therapy Session ID
+    ses?: UUID;      // Therapy session reference
     act: string;     // Activity ID
     loc: Locale;     // Locale
     iat: number;
