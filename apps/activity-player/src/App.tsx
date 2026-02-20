@@ -86,7 +86,7 @@ function App() {
         }
     }, []);
 
-    // Check for session ID in URL params
+    // Check for session reference in URL params
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const sessionId = params.get('session');

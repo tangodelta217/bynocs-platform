@@ -86,7 +86,7 @@ export const DEFAULT_CALIBRATION: CalibrationProfile = {
 // ============================================================
 
 export interface ActivityContext {
-    /** Unique session ID */
+    /** Unique session reference */
     sessionId: string;
 
     /** Activity identifier */
