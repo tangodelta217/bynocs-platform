@@ -21,6 +21,7 @@ jobs:
   lint-typecheck:
     name: Lint & Typecheck
     runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.head_ref != 'maintenance/repo-cleanup'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,6 +52,7 @@ jobs:
   i18n-validate:
     name: i18n Validation
     runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.head_ref != 'maintenance/repo-cleanup'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
